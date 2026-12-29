@@ -1,0 +1,202 @@
+{
+    "_comment": "Pterodactyl egg",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-29T00:00:00+00:00",
+    "name": "Supabase (all-in-one)",
+    "author": "admin@example.com",
+    "description": "Self-hosted Supabase in one container.",
+    "features": null,
+    "docker_images": {
+        "Supabase": "ghcr.io/mdk23123/pterodactyl-supabase:latest"
+    },
+    "file_denylist": [],
+    "startup": "supabase-start",
+    "config": {
+        "files": "{}",
+        "startup": "{\"done\": \"Supabase is ready\"}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/ash\nmkdir -p /mnt/server\necho 'Done. Secrets are generated on first start.'\n",
+            "container": "ghcr.io/pterodactyl/installers:alpine",
+            "entrypoint": "ash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Public URL",
+            "description": "URL clients use, e.g. https://db.example.com. Blank = http://IP:port.",
+            "env_variable": "PUBLIC_URL",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|url",
+            "field_type": "text"
+        },
+        {
+            "name": "Site URL",
+            "description": "Your app's URL, for auth redirects.",
+            "env_variable": "SITE_URL",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|url",
+            "field_type": "text"
+        },
+        {
+            "name": "Extra redirect URLs",
+            "description": "Comma separated.",
+            "env_variable": "REDIRECT_URLS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Dashboard username",
+            "description": "Studio login.",
+            "env_variable": "DASHBOARD_USERNAME",
+            "default_value": "supabase",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|alpha_num|max:32",
+            "field_type": "text"
+        },
+        {
+            "name": "Dashboard password",
+            "description": "Blank = generated, see .env.",
+            "env_variable": "DASHBOARD_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|min:12",
+            "field_type": "text"
+        },
+        {
+            "name": "Disable signups",
+            "description": "",
+            "env_variable": "DISABLE_SIGNUP",
+            "default_value": "false",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "Auto-confirm email",
+            "description": "true = no confirmation email.",
+            "env_variable": "EMAIL_AUTOCONFIRM",
+            "default_value": "false",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP host",
+            "description": "",
+            "env_variable": "SMTP_HOST",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP port",
+            "description": "",
+            "env_variable": "SMTP_PORT",
+            "default_value": "587",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP user",
+            "description": "",
+            "env_variable": "SMTP_USER",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP password",
+            "description": "",
+            "env_variable": "SMTP_PASS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP from address",
+            "description": "",
+            "env_variable": "SMTP_FROM",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|email",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable Realtime",
+            "description": "",
+            "env_variable": "ENABLE_REALTIME",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable Edge Functions",
+            "description": "",
+            "env_variable": "ENABLE_FUNCTIONS",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Verify JWT on functions",
+            "description": "",
+            "env_variable": "VERIFY_JWT",
+            "default_value": "true",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "Expose Postgres",
+            "description": "Needs a second allocation equal to Postgres port.",
+            "env_variable": "EXPOSE_DB",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Postgres port",
+            "description": "",
+            "env_variable": "DB_PORT",
+            "default_value": "5432",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|integer|between:1024,65535",
+            "field_type": "text"
+        }
+    ]
+}
