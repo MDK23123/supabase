@@ -38,6 +38,26 @@
             "rules": "nullable|url",
             "field_type": "text"
         },
+        [
+            name: "SMTP Sender Name",
+            description: "Name for emails sent from Supabase.",
+            env_variable: "GOTRUE_SMTP_SENDER_NAME",
+            default_value: "",
+            user_viewable: true,
+            user_editable: true,
+            rules: "nullable|string",
+            field_type: "text"
+        ],
+        [
+            name: "SMTP Sender Email",
+            description: "Email for emails sent from Supabase.",
+            env_variable: "GOTRUE_SMTP_ADMIN_EMAIL",
+            default_value: "",
+            user_viewable: true,
+            user_editable: true,
+            rules: "nullable|email",
+            field_type: "text"
+        ],
         {
             "name": "Site URL",
             "description": "Your app's URL, for auth redirects.",
