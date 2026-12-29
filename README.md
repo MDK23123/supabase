@@ -22,6 +22,23 @@ Or locally: `docker build -t ghcr.io/<you>/pterodactyl-supabase . && docker push
 4. Wings `docker.tmpfs_size` defaults to 100 MB; raise it if you see "no space left" in /tmp.
 5. Start. Open `http://IP:port`. Login and API keys are in `/home/container/.env`.
 
+## Edge Functions
+
+The Edge Runtime discovers functions under `/home/deno/functions`, while this
+Pterodactyl image keeps server files under `/home/container`. The image links
+those paths so Studio and the runtime use the same function directory.
+
+To install a function from an app repository, upload its source as
+`functions/<function-name>/index.ts` in the Pterodactyl server's Files page, then
+restart the server. For this TechFix app, use
+`functions/ai-guide/index.ts` from the app repository's
+`supabase/functions/ai-guide/index.ts`.
+
+Set **Enable Edge Functions** to enabled. If the function must accept requests
+without a signed-in user, set **Verify JWT on functions** to `false`; the app
+validates user tokens itself where required. `supabase/config.toml` is not read
+by this self-hosted image.
+
 ## Notes
 - Put it behind an HTTPS reverse proxy and set **Public URL**. Plain HTTP sends your
   dashboard password and keys unencrypted.
