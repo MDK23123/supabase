@@ -218,7 +218,6 @@ fi
 
 # ---------- Edge Functions ----------
 if [[ $ENABLE_FUNCTIONS == 1 ]]; then
-  [[ -d $ROOT/functions/main ]] || cp -r /opt/supabase/functions/main "$ROOT/functions/main"
   start functions env \
     DENO_DIR="$ROOT/.cache/deno" JWT_SECRET="$JWT_SECRET" \
     SUPABASE_URL="http://127.0.0.1:$PORT" SUPABASE_PUBLIC_URL="$PUBLIC_URL" \
@@ -226,7 +225,8 @@ if [[ $ENABLE_FUNCTIONS == 1 ]]; then
     SUPABASE_DB_URL="postgresql://postgres:$POSTGRES_PASSWORD@$DBHOST" \
     VERIFY_JWT="${VERIFY_JWT:-true}" \
     edge-runtime start --ip 127.0.0.1 --port 9000 \
-      --main-service "$ROOT/functions/main" --event-worker "$ROOT/functions/main/events"
+      --main-service /opt/supabase/functions/main \
+      --event-worker /opt/supabase/functions/main/events
 fi
 
 # ---------- API gateway (Envoy, Supabase's own config) ----------
