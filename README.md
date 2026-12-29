@@ -24,9 +24,9 @@ Or locally: `docker build -t ghcr.io/<you>/pterodactyl-supabase . && docker push
 
 ## Edge Functions
 
-The Edge Runtime discovers functions under `/home/deno/functions`, while this
-Pterodactyl image keeps server files under `/home/container`. The image links
-those paths so Studio and the runtime use the same function directory.
+The Edge Runtime discovers functions and its shared import map under
+`/home/container/functions`, the Pterodactyl server's persistent function
+directory.
 
 To install a function from an app repository, upload its source as
 `functions/<function-name>/index.ts` in the Pterodactyl server's Files page, then

@@ -63,8 +63,7 @@ COPY rootfs/pgsodium_getkey.sh /opt/supabase/pgsodium_getkey.sh
 # Wings runs an arbitrary UID with a read-only rootfs, but initdb needs a
 # passwd entry. Point /etc/passwd at /tmp; the entrypoint writes it on boot.
 RUN useradd -M -d /home/container container \
- && mkdir -p /home/container /home/deno \
- && ln -s /home/container/functions /home/deno/functions \
+ && mkdir -p /home/container \
  && chmod +x /entrypoint.sh /usr/local/bin/supabase-start /opt/supabase/pgsodium_getkey.sh \
  && chmod -R a+rX /opt /etc/postgresql /etc/postgresql-custom \
  && cp /etc/passwd /etc/passwd.base \
